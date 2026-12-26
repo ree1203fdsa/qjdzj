@@ -1,0 +1,15 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "underground": {
+      "$code": {
+        ".read": "$code.length === 20",
+        ".write": "$code.length === 20",
+        "meta": { "$slot": { ".validate": "newData.hasChildren(['slot', 'savedAt', 'time'])" } },
+        "data": { "$slot": { ".validate": "newData.isString() && newData.val().length < 3000000" } },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

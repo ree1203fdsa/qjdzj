@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-abyss: #070d16;
+  --color-panel: #0e1826;
+  --color-raised: #16253a;
+  --color-well: #0a121d;
+  --color-line: #22364c;
+  --color-ink: #e8eff2;
+  --color-sub: #a3b6c3;
+  --color-dim: #7f95a5;
+  --color-teal: #3fc1b0;
+  --color-blue: #4a86d8;
+  --color-amber: #dba645;
+  --color-red: #e8705f;
+  --font-sans: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;
+  --font-num: 'Barlow Semi Condensed', 'IBM Plex Sans KR', sans-serif;
+  --ease-dock: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { margin: 0; background: var(--color-abyss); color: var(--color-ink); font: 14px/1.5 var(--font-sans); overflow: hidden; word-break: keep-all; -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid #8fd8ff; outline-offset: 1px; }
+  * { scrollbar-width: thin; scrollbar-color: #34506b transparent; }
+  input, select { font-size: 14px; }
+}
+
+@layer components {
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; }
+  /* 조작부는 두께가 있는 스위치처럼 눌린다 */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 5px 13px; border-radius: 3px; font-weight: 600; font-size: 13px; line-height: 1.3; color: var(--color-ink); background: #24394f; box-shadow: inset 0 1px 0 #3d5873, 0 2px 0 #0a121c; transition: background 0.12s, transform 0.06s; white-space: nowrap; }
+  .btn:hover:not(:disabled) { background: #2e4862; }
+  .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 1px 0 #1b2c3f; }
+  .btn:disabled { color: #6f8494; background: #17273a; box-shadow: inset 0 1px 0 #1f3247; }
+  .btn-go { color: #04201d; background: #3fc1b0; box-shadow: inset 0 1px 0 #8be4d8, 0 2px 0 #17665c; }
+  .btn-go:hover:not(:disabled) { background: #55d0c0; }
+  .btn-warn { color: #ffe1db; background: #6b2f2a; box-shadow: inset 0 1px 0 #93483f, 0 2px 0 #0a121c; }
+  .btn-warn:hover:not(:disabled) { background: #813a33; }
+  .btn-sm { min-height: 28px; padding: 2px 9px; font-size: 12.5px; }
+  .dock { background: var(--color-panel); box-shadow: 0 0 0 1px #050a11, inset 0 1px 0 #2b435d, 0 14px 40px rgb(0 0 0 / 0.5); }
+  .field { background: var(--color-well); color: var(--color-ink); border: 1px solid #2a4159; border-radius: 3px; min-height: 34px; padding: 4px 9px; }
+  .row { border-bottom: 1px solid #1b2c3f; }
+  .row:last-child { border-bottom: 0; }
+  .bare { scrollbar-width: none; }
+  .slide-l { animation: slide-l 0.22s var(--ease-dock); }
+  .slide-r { animation: slide-r 0.22s var(--ease-dock); }
+  .rise { animation: rise 0.24s var(--ease-dock); }
+}
+@keyframes slide-l { from { transform: translateX(-28px); opacity: 0; } }
+@keyframes slide-r { from { transform: translateX(28px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+@media (max-width: 767px) {
+  .slide-l, .slide-r { animation-name: rise; }
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 36px; padding-inline: 11px; }
+  input, select { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+.calm *, .calm { animation: none !important; transition: none !important; }
